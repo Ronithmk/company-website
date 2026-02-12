@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Protoncode</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- DASHBOARD NAVBAR -->
+  <header class="dashboard-nav" id="navbar">
+    <div class="nav-container">
+      <div class="brand">Protoncode<span>.</span></div>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="sun-icon">☀️</span>
+          <span class="moon-icon">🌙</span>
+        </button>
+        
+        <div class="user-menu">
+          <button class="user-avatar" id="userMenuBtn">
+            <span id="userInitials">JD</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-info">
+              <div class="user-name" id="userName">John Doe</div>
+              <div class="user-email" id="userEmail">john@example.com</div>
+            </div>
+            <hr />
+            <a href="#" class="dropdown-item">
+              <span>⚙️</span> Settings
+            </a>
+            <a href="#" class="dropdown-item">
+              <span>👤</span> Profile
+            </a>
+            <a href="#" class="dropdown-item">
+              <span>💳</span> Billing
+            </a>
+            <hr />
+            <a href="#" class="dropdown-item logout" id="logoutBtn">
+              <span>🚪</span> Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD CONTENT -->
+  <div class="dashboard-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" data-page="overview">
+          <span class="icon">📊</span>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="sidebar-link" data-page="projects">
+          <span class="icon">📁</span>
+          <span>Projects</span>
+        </a>
+        <a href="#" class="sidebar-link" data-page="ai-assistant">
+          <span class="icon">🤖</span>
+          <span>AI Assistant</span>
+        </a>
+        <a href="#" class="sidebar-link" data-page="analytics">
+          <span class="icon">📈</span>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="sidebar-link" data-page="settings">
+          <span class="icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="plan-badge">
+          <span>🚀</span> Free Plan
+        </div>
+        <button class="upgrade-btn">Upgrade to Pro</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+      
+      <!-- OVERVIEW PAGE -->
+      <div class="page-content active" id="overview">
+        <div class="page-header">
+          <h1>Welcome back, <span id="welcomeName">John</span>! 👋</h1>
+          <p>Here's what's happening with your projects today.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-content">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Active Projects</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Completed Tasks</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-content">
+              <div class="stat-value">0h</div>
+              <div class="stat-label">Time Tracked</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-content">
+              <div class="stat-value">0</div>
+              <div class="stat-label">AI Queries</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="dashboard-card">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+              <button class="action-btn">
+                <span>➕</span> New Project
+              </button>
+              <button class="action-btn" onclick="switchPage('ai-assistant')">
+                <span>🤖</span> Ask AI
+              </button>
+              <button class="action-btn">
+                <span>📊</span> View Reports
+              </button>
+              <button class="action-btn">
+                <span>⚙️</span> Settings
+              </button>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon">🎉</div>
+                <div class="activity-content">
+                  <div class="activity-title">Welcome to Protoncode!</div>
+                  <div class="activity-time">Just now</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">✨</div>
+                <div class="activity-content">
+                  <div class="activity-title">Account created successfully</div>
+                  <div class="activity-time">1 minute ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS PAGE -->
+      <div class="page-content" id="projects">
+        <div class="page-header">
+          <h1>Projects</h1>
+          <button class="primary-btn">+ New Project</button>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon">📁</div>
+          <h3>No projects yet</h3>
+          <p>Create your first project to get started</p>
+          <button class="primary-btn">Create Project</button>
+        </div>
+      </div>
+
+      <!-- AI ASSISTANT PAGE -->
+      <div class="page-content" id="ai-assistant">
+        <div class="page-header">
+          <h1>AI Assistant</h1>
+          <p>Chat with ProCody AI for help with your projects</p>
+        </div>
+        
+        <div class="ai-chat-container">
+          <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message bot">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <div class="message-bubble">
+                  Hi! I'm ProCody AI, your intelligent assistant. I can help you with:
+                  <ul>
+                    <li>AI & ML project guidance</li>
+                    <li>Code assistance and debugging</li>
+                    <li>Architecture recommendations</li>
+                    <li>Best practices for HRM/CRM systems</li>
+                  </ul>
+                  How can I assist you today?
+                </div>
+                <div class="message-time">Just now</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ai-chat-input">
+            <input 
+              type="text" 
+              id="aiChatInput" 
+              placeholder="Type your message..." 
+            />
+            <button class="send-btn" id="aiSendBtn">
+              <span>➤</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS PAGE -->
+      <div class="page-content" id="analytics">
+        <div class="page-header">
+          <h1>Analytics</h1>
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon">📈</div>
+          <h3>No analytics data yet</h3>
+          <p>Start working on projects to see your analytics</p>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page-content" id="settings">
+        <div class="page-header">
+          <h1>Settings</h1>
+        </div>
+        <div class="settings-content">
+          <div class="settings-section">
+            <h3>Profile Settings</h3>
+            <div class="settings-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" value="John Doe" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="john@example.com" />
+              </div>
+              <button class="primary-btn">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Preferences</h3>
+            <div class="settings-form">
+              <div class="setting-item">
+                <div>
+                  <strong>Theme</strong>
+                  <p>Choose your preferred color scheme</p>
+                </div>
+                <button class="theme-toggle-large" id="themeToggleLarge">
+                  <span class="sun-icon">☀️</span>
+                  <span class="moon-icon">🌙</span>
+                </button>
+              </div>
+              <div class="setting-item">
+                <div>
+                  <strong>Email Notifications</strong>
+                  <p>Receive updates about your projects</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- AI FAB (for mobile) -->
+  <button class="ai-fab-mobile" id="aiFabMobile" onclick="switchPage('ai-assistant')">
+    🤖
+  </button>
+
+  <script src="script.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

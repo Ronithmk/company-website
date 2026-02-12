@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Protoncode</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">Protoncode<span>.</span></a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="sun-icon">☀️</span>
+          <span class="moon-icon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- REGISTRATION SECTION -->
+  <section class="auth-section">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Create Account</h1>
+          <p>Join Protoncode and start building amazing solutions</p>
+        </div>
+
+        <form class="auth-form" id="registerForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              placeholder="John Doe" 
+              required 
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="john@example.com" 
+              required 
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="At least 8 characters" 
+              required 
+              minlength="8"
+            />
+            <div class="password-strength" id="passwordStrength"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword" 
+              placeholder="Re-enter your password" 
+              required 
+            />
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" required />
+              <span>I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="auth-btn">
+            <span>Create Account</span>
+          </button>
+
+          <div class="auth-footer">
+            Already have an account? <a href="login.html" class="link">Login here</a>
+          </div>
+        </form>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <div class="social-auth">
+          <button class="social-btn google-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M19.8 10.2273C19.8 9.51818 19.7364 8.83636 19.6182 8.18182H10V12.05H15.4818C15.2364 13.3 14.5091 14.3591 13.4364 15.0682V17.5773H16.7273C18.6091 15.8364 19.8 13.2727 19.8 10.2273Z" fill="#4285F4"/>
+              <path d="M10 20C12.7 20 14.9636 19.1045 16.7273 17.5773L13.4364 15.0682C12.5182 15.6682 11.3409 16.0227 10 16.0227C7.39545 16.0227 5.19091 14.2636 4.40455 11.9H0.990906V14.4909C2.74545 17.9818 6.11364 20 10 20Z" fill="#34A853"/>
+              <path d="M4.40455 11.9C4.18636 11.3 4.06364 10.6591 4.06364 10C4.06364 9.34091 4.18636 8.7 4.40455 8.1V5.50909H0.990906C0.336364 6.81818 0 8.37273 0 10C0 11.6273 0.336364 13.1818 0.990906 14.4909L4.40455 11.9Z" fill="#FBBC05"/>
+              <path d="M10 3.97727C11.4682 3.97727 12.7864 4.48182 13.8227 5.47273L16.6909 2.60455C14.9591 0.990909 12.6955 0 10 0C6.11364 0 2.74545 2.01818 0.990906 5.50909L4.40455 8.1C5.19091 5.73636 7.39545 3.97727 10 3.97727Z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

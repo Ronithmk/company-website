@@ -1,0 +1,13 @@
+{
+  "name": "company-website",
+  "version": "1.0.0",
+  "description": "Modern AI-powered company website",
+  "main": "script.js",
+  "scripts": {
+    "start": "live-server --open=index.html"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
